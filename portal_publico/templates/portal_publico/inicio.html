@@ -1,0 +1,18 @@
+{% extends 'portal_publico/base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold text-primary">Bienvenido a Supertienda</h1>
+        <p class="col-md-8 fs-5 text-secondary">
+            Tu tienda y abarroteria de confianza. Encuentra productos de consumo diario de las mejores marcas al mejor precio.
+        </p>
+        <hr class="my-4">
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{% url 'catalogo' %}" class="btn btn-primary btn-lg">Explorar Catalogo</a>
+            <a href="{% url 'lista_comentarios' %}" class="btn btn-outline-primary btn-lg">Ver Opiniones de Clientes</a>
+            <a href="{% url 'nuevo_comentario' %}" class="btn btn-success btn-lg">Dejar un Comentario</a>
+            <a href="{% url 'admin:index' %}" class="btn btn-secondary btn-lg">Ingreso Personal (Admin)</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'portal_publico/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">Catulogo de Productos Disponibles</h2>
+    <a href="{% url 'inicio' %}" class="btn btn-outline-secondary">Volver al Inicio</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 220px; object-fit: cover;">
+            {% else %}
+            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 220px;">
+                <span>Sin imagen disponible</span>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <span class="badge bg-info text-dark mb-2">{{ producto.marca }}</span>
+                <h5 class="card-title fw-bold">{{ producto.nombre }}</h5>
+                <p class="card-text text-muted mb-1">Presentacion: {{ producto.presentacion }}</p>
+                <p class="card-text text-muted small">Código: {{ producto.codigo }}</p>
+            </div>
+            <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                <span class="fs-5 fw-bold text-success">Q {{ producto.precio_venta|floatformat:2 }}</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">Aun no hay productos activos registrados en el catalogo.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

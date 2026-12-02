@@ -1,0 +1,24 @@
+{% extends 'portal_publico/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">Comentarios de Nuestros Clientes</h2>
+    <div class="d-flex gap-2">
+        <a href="{% url 'nuevo_comentario' %}" class="btn btn-success">Escribir Nuevo Comentario</a>
+        <a href="{% url 'inicio' %}" class="btn btn-outline-secondary">Volver al Inicio</a>
+    </div>
+</div>
+
+{% for comentario in comentarios %}
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h5 class="card-title fw-bold text-dark">{{ comentario.nombre|default:"Anónimo" }}</h5>
+            <small class="text-muted">{{ comentario.fecha|date:"d/m/Y H:i" }}</small>
+        </div>
+        <p class="card-text mt-2">{{ comentario.contenido }}</p>
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">No hay comentarios registrados todavía. ¡Se el primero en opinar!</div>
+{% endfor %}
+{% endblock %}
